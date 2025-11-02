@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MBTI Fun Facts | Yunhan Website</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" href="favicon.ico">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Comic Sans MS', 'Bubblegum Sans', cursive; 
+    }
+
+    body {
+      font-family: 'Comic Sans MS', 'Bubblegum Sans', cursive; 
+      background-color: #fdf5f7; 
+      margin:0;
+      color: #4a5568; 
+      padding-bottom: 60px;
+    }
+
+    .header {
+      background-color: #fff;
+      box-shadow: 0 2px 10px rgba(255, 107, 107, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-decoration: none;
+      transition: transform 0.3s;
+    }
+
+    .brand:hover {
+      transform: scale(1.03);
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-logo svg {
+      color: #ff6b6b;
+      width: 28px;
+      height: 28px;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+
+    .brand:hover .brand-logo svg {
+      transform: rotate(10deg);
+    }
+
+    .brand-title {
+      font-size: 1.3rem;
+      color: #333;
+      margin: 0;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .text-primary {
+      color: #ff6b6b;
+      font-weight: bold;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .nav-link:hover {
+      color: #ff6b6b;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #ff6b6b;
+      transition: width 0.3s;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    .fun-title {
+      text-align: center;
+      margin-bottom: 3rem;
+      opacity: 0;
+      transform: translateY(-20px);
+      animation: fadeInDown 0.8s ease forwards;
+    }
+
+    @keyframes fadeInDown {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fun-title h2 {
+      font-size: 2.4rem;
+      color: #e64a19; 
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    .fun-title h2 i {
+      animation: pulse 2s infinite; 
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.15);
+      }
+    }
+
+    .fun-title h2::after {
+      content: " (◍•ᴗ•◍)"; 
+    }
+
+    .fun-title p {
+      color: #795548;
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .fun-card-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .fun-card {
+      background-color: #ffffff;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(255, 138, 101, 0.12); 
+      border-left: 6px solid #ff8a65; 
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: cardFadeIn 0.6s ease forwards;
+    }
+
+    .fun-card:nth-child(1) { animation-delay: 0.1s; }
+    .fun-card:nth-child(2) { animation-delay: 0.2s; }
+    .fun-card:nth-child(3) { animation-delay: 0.3s; }
+    .fun-card:nth-child(4) { animation-delay: 0.4s; }
+    .fun-card:nth-child(5) { animation-delay: 0.5s; }
+    .fun-card:nth-child(6) { animation-delay: 0.6s; }
+    .fun-card:nth-child(7) { animation-delay: 0.7s; }
+    .fun-card:nth-child(8) { animation-delay: 0.8s; }
+
+    @keyframes cardFadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fun-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(255, 138, 101, 0.18); 
+    }
+
+    .fun-card p {
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    .fun-card::before {
+      content: "✨";
+      margin-right: 0.6rem;
+      font-size: 1.2rem;
+    }
+
+    @media (max-width: 768px) {
+      .header-content {
+        flex-wrap: wrap;
+      }
+
+      .nav-menu {
+        width: 100%;
+        justify-content: center;
+        gap: 1rem;
+      }
+
+      .fun-title h2 {
+        font-size: 2rem;
+      }
+
+      .fun-card {
+        padding: 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .fun-title h2 {
+        font-size: 1.8rem;
+      }
+
+      .fun-title p {
+        font-size: 1.1rem;
+      }
+
+      .fun-card-list {
+        gap: 1.2rem;
+      }
+    }
+
+    .header { height: 64px !important; }
+    .header-container { height: 100% !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+    .header-content { height: 100% !important; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-container">
+      <div class="header-content">
+        <a href="index.html" class="brand">
+          <div class="brand-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 6.528V3a1 1 0 0 1 1-1h0"/><path d="M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21"/>
+            </svg>
+          </div>
+          <h2 class="brand-title">Yunhan <span class="text-primary">Website</span></h2>
+        </a>
+
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="test1.html" class="nav-link">MBTI Test</a></li>
+          <li class="nav-item"><a href="lettermeaning.html" class="nav-link">Letter Meaning</a></li>
+          <li class="nav-item"><a href="funfacts.html" class="nav-link">Fun Facts</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="fun-title">
+      <h2><i class="fas fa-lightbulb"></i> MBTI Fun Facts</h2>
+      <p>Interesting trivia about MBTI that you might not know!</p>
+    </section>
+
+    <div class="fun-card-list">
+      <div class="fun-card">
+        <p>The most popular couple pairing is "E+I" (e.g., ENFJ × INFP)—where the extrovert handles "social icebreaking" and the introvert takes care of "deep bonding." When two INTJs date, it's not uncommon to see them "spending an entire afternoon each glued to their computers, yet finding it utterly romantic."</p>
+      </div>
+      <div class="fun-card">
+        <p>According to statistics, INTP types spend over three hours daily on average contemplating abstract problems, often immersed in their own mental worlds. In contrast, ESTP types tend to explore the world through hands-on action, participating in outdoor activities three or more times per week on average.</p>
+      </div>
+      <div class="fun-card">
+        <p>Data from the American Marriage Research Institute shows that the divorce rate for ENFP and INTJ couples reaches 62%, as ENFPs seek novelty while INTJs are overly rational, resulting in significant personality differences. British police data indicates that INFJs, due to their excessive empathy and trust in others, are a "high-risk group" for telecom fraud.</p>
+      </div>
+      <div class="fun-card">
+        <p>The four dimensions of the MBTI (E/I, S/N, T/F, J/P) are actually extensions of Jung's theory of psychological types. The test was later developed by mother-daughter team Katharine Cook Briggs and Isabel Briggs Myers.</p>
+      </div>
+      <div class="fun-card">
+        <p>MBTI test results are not "set in stone"—long-term environmental changes (e.g., working in a social job for years) may cause your type preferences to undergo subtle adjustments, though core traits rarely change completely.</p>
+      </div>
+      <div class="fun-card">
+        <p>Among extroverts (E), ENFPs are known as "happy puppies," initiating social interactions more than three times daily on average. Meanwhile, over 60% of introverts (I) like INTPs report needing "an hour of alone time to recharge after talking to strangers."</p>
+      </div>
+      <div class="fun-card">
+        <p>ISFPs, known as "artists," have the highest proportion of people working in creative fields (painting, music, design) among all 16 types—accounting for nearly 35% of ISFPs surveyed.</p>
+      </div>
+      <div class="fun-card">
+        <p>Research indicates that the brains of INTJs exhibit heightened activity in the parietal cortex when processing abstract concepts, granting them an advantage in comprehending complex theories. Conversely, ESFJs show higher amygdala activity, making them more sensitive to emotional stimuli.</p>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

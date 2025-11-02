@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MBTI Personality Types with Representatives">
+  <title>16 MBTI Personality Types | Yunhan Website</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" href="favicon.ico">
+  <style>
+    
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Comic Sans MS', 'Bubblegum Sans', cursive;
+      line-height: 1.6;
+      color: #4a5568;
+      background-color: #fdf5f7;
+      padding: 0rem 1rem 4rem;
+    }
+
+    .header {
+      background-color: #fff;
+      box-shadow: 0 2px 10px rgba(255, 107, 107, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      margin-bottom: 0;
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-decoration: none;
+      transition: transform 0.3s;
+    }
+
+    .brand:hover {
+      transform: scale(1.03);
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-logo svg {
+      color: #ff6b6b;
+      width: 28px;
+      height: 28px;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+
+    .brand:hover .brand-logo svg {
+      transform: rotate(10deg);
+    }
+
+    .brand-title {
+      font-size: 1.3rem;
+      color: #333;
+      margin: 0;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .text-primary {
+      color: #ff6b6b;
+      font-weight: bold;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .nav-link:hover {
+      color: #ff6b6b;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #ff6b6b;
+      transition: width 0.3s;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .hamburger-wrapper {
+      display: none;
+      position: relative;
+      z-index: 10;
+    }
+
+    .hamburger-checkbox {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .hamburger-icon {
+      font-size: 1.8rem;
+      color: #ff6b6b;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 0 0 3rem;
+      color: #2c3e50;
+      font-size: 2.4rem;
+      position: relative;
+      padding-bottom: 1rem;
+    }
+
+    h1::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, #ff9aa2, #ff6b6b);
+      border-radius: 2px;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1400px;
+      margin: 0 auto 4rem;
+      padding: 0 1rem;
+    }
+
+    .MBTI {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+      transition: all 0.4s;
+      position: relative;
+    }
+
+    .MBTI:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(255, 107, 107, 0.12);
+    }
+
+    .img-container {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .MBTI img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s;
+    }
+
+    .MBTI:hover img {
+      transform: scale(1.1);
+    }
+
+    .img-container::after {
+      content: attr(data-type);
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #ff6b6b;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .MBTI h2 {
+      font-size: 1.5rem;
+      color: #2c3e50;
+      padding: 1.2rem 1.2rem 0.5rem;
+    }
+
+    .MBTI p {
+      font-size: 0.95rem;
+      color: #666;
+      padding: 0.8rem 1.2rem 1.5rem;
+    }
+
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal:target {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 900px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 1.8rem;
+      color: #ff6b6b;
+      text-decoration: none;
+      transition: transform 0.3s;
+    }
+
+    .close-btn:hover {
+      transform: rotate(90deg);
+    }
+
+    .modal-header {
+      padding: 20px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .modal-title {
+      font-size: 1.8rem;
+      color: #ff6b6b;
+      margin: 0;
+    }
+
+    .representatives {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      padding: 30px;
+    }
+
+    .category {
+      background-color: #fdf5f7;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .category h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #ffccd5;
+      font-size: 1.3rem;
+    }
+
+    .person-img {
+      width: 100%;
+      max-width: 200px;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin: 0 auto 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .person-name {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #4a5568;
+      margin-bottom: 5px;
+    }
+
+    .person-desc {
+      font-size: 0.9rem;
+      color: #666;
+      padding: 0 10px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 1.5rem;
+        gap: 1rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .hamburger-wrapper {
+        display: block;
+      }
+
+      .hamburger-checkbox:checked ~ .nav-menu {
+        display: flex;
+      }
+
+      .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .representatives {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .grid-container {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-title {
+        font-size: 1.5rem;
+      }
+    }
+
+    .header { height: 64px !important; }
+    .header-container { height: 100% !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+    .header-content { height: 100% !important; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-container">
+      <div class="header-content">
+        <a href="index.html" class="brand">
+          <div class="brand-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 6.528V3a1 1 0 0 1 1-1h0"/><path d="M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21"/>
+            </svg>
+          </div>
+          <h2 class="brand-title">Yunhan <span class="text-primary">Website</span></h2>
+        </a>
+
+        <div class="hamburger-wrapper">
+          <input type="checkbox" class="hamburger-checkbox" aria-label="Toggle menu">
+          <div class="hamburger-icon">
+            <i class="fas fa-bars"></i>
+          </div>
+          <ul class="nav-menu">
+            <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+            <li class="nav-item"><a href="test1.html" class="nav-link">MBTI Test</a></li>
+            <li class="nav-item"><a href="lettermeaning.html" class="nav-link">Letter Meaning</a></li>
+            <li class="nav-item"><a href="funfacts.html" class="nav-link">Fun Facts</a></li>
+          </ul>
+        </div>
+
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="test1.html" class="nav-link">MBTI Test</a></li>
+          <li class="nav-item"><a href="lettermeaning.html" class="nav-link">Letter Meaning</a></li>
+          <li class="nav-item"><a href="funfacts.html" class="nav-link">Fun Facts</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <h1>16 MBTI Personality Types</h1>
+   
+  <div class="grid-container">
+    <div class="MBTI">
+      <a href="#enfp-modal" style="text-decoration: none; color: inherit;">
+        <div class="img-container" data-type="ENFP">
+          <img src="public/images/ENFP.jpg" alt="ENFP">
+        </div>
+        <h2>ENFP</h2>
+        <p>'Happy Puppy'/Candidate: Enthusiastic, imaginative, full of possibilities.</p>
+      </a>
+    </div>
+
+    <div class="MBTI">
+      <a href="#infp-modal" style="text-decoration: none; color: inherit;">
+        <div class="img-container" data-type="INFP">
+          <img src="public/images/INFP.jpg" alt="INFP">
+        </div>
+        <h2>INFP</h2>
+        <p>'Little Butterfly'/Healer: Idealistic, sensitive, compassionate.</p>
+      </a>
+    </div>
+
+    <div class="MBTI">
+      <a href="#infj-modal" style="text-decoration: none; color: inherit;">
+        <div class="img-container" data-type="INFJ">
+          <img src="public/images/INFJ.jpg" alt="INFJ">
+        </div>
+        <h2>INFJ</h2>
+        <p>'Old Matcha'/Advocate: Profound, idealistic, guiding.</p>
+      </a>
+    </div>
+
+
+    <!-- ENFJ -->
+    <div class="MBTI">
+      <a href="#enfj-modal" style="text-decoration: none; color: inherit;">
+        <div class="img-container" data-type="ENFJ">
+          <img src="public/images/ENFJ.jpg" alt="ENFJ">
+        </div>
+        <h2>ENFJ</h2>
+        <p>Protagonist/Class Advisor: A natural leader with compelling charisma. </p>
+      </a>
+    </div>
+
+
+    <!-- INTJ -->
+    <div class="MBTI">
+      <a href="#intj-modal" style="text-decoration: none; color: inherit;">
+        <div class="img-container" data-type="INTJ">
+          <img src="public/images/INTJ.jpg" alt="INTJ">
+        </div>
+        <h2>INTJ</h2>
+        <p>'Old Purple Sweet Potato Potato'/Architect: Strategic thinking, efficiency, goal-driven.</p>
+      </a>
+    </div>
+    
+<!-- ENTJ -->
+<div class="MBTI">
+  <a href="#entj-modal" style="text-decoration: none; color: inherit;">
+    <div class="img-container" data-type="ENTJ">
+      <img src="public/images/ENTJ.jpg" alt="ENTJ">
+    </div>
+    <h2>ENTJ</h2>
+    <p>Big Boss/King of Involution: Natural leader and strategist.</p>
+  </a>
+</div>
+
+<!-- INTP -->
+<div class="MBTI">
+  <a href="#intp-modal" style="text-decoration: none; color: inherit;">
+    <div class="img-container" data-type="INTP">
+      <img src="public/images/INTP.jpg" alt="INTP">
+    </div>
+    <h2>INTP</h2>
+    <p>Warm Robot/Logician: Idealistic analysis, passionate about theory.</p>
+  </a>
+</div>
+
+<!-- ENTP -->
+<div class="MBTI">
+  <a href="#entp-modal" style="text-decoration: none; color: inherit;">
+    <div class="img-container" data-type="ENTP">
+      <img src="public/images/ENTP.jpg" alt="ENTP">
+    </div>
+    <h2>ENTP</h2>
+    <p>Debater/Inventor: Quick-witted, argumentative, full of ideas.</p>
+  </a>
+</div>
+
+<!-- ISTP -->
+<div class="MBTI">
+  <a href="#istp-modal" style="text-decoration: none; color: inherit;">
+    <div class="img-container" data-type="ISTP">
+      <img src="public/images/ISTP.jpg" alt="ISTP">
+    </div>
+    <h2>ISTP</h2>
+    <p>Drill Guy/Appraiser: Hands-on, level-headed, practical.</p>
+  </a>
+</div>
+
+<!-- ESTP -->
+<div class="MBTI">
+  <a href="#estp-modal" style="text-decoration: none; color: inherit;">
+    <div class="img-container" data-type="ESTP">
+      <img src="public/images/ESTP.jpg" alt="ESTP">
+    </div>
+    <h2>ESTP</h2>
+    <p>Goof/Entrepreneur: Energetic, action-oriented, adventurous.</p>
+  </a>
+</div>
+
+<!-- ISFP -->
+<div class="MBTI">
+  <a href="#isfp-modal" style="text-decoration: none; color: inherit;">
+    <div class="img-container" data-type="ISFP">
+      <img src="public/images/ISFP.jpg" alt="ISFP">
+    </div>
+    <h2>ISFP</h2>
+    <p>Little Artist/Adventurer: Aesthetically sensitive, harmony-seeking.</p>
+  </a>
+</div>
+
+<!-- ESFP -->
+<div class="MBTI">
+  <a href="#esfp-modal" style="text-decoration: none; color: inherit;">
+    <div class="img-container" data-type="ESFP">
+      <img src="public/images/ESFP.jpg" alt="ESFP">
+    </div>
+    <h2>ESFP</h2>
+    <p>Pistachio/Performer: Enthusiastic, playful, loves to entertain.</p>
+  </a>
+</div>
+
+<!-- ISTJ -->
+<div class="MBTI">
+  <a href="#istj-modal" style="text-decoration: none; color: inherit;">
+    <div class="img-container" data-type="ISTJ">
+      <img src="public/images/ISTJ.jpg" alt="ISTJ">
+    </div>
+    <h2>ISTJ</h2>
+    <p>Robot/Civil Servant: Dependable, pragmatic, rule-abiding.</p>
+  </a>
+</div>
+
+<!-- ESTJ -->
+<div class="MBTI">
+  <a href="#estj-modal" style="text-decoration: none; color: inherit;">
+    <div class="img-container" data-type="ESTJ">
+      <img src="public/images/ESTJ.jpg" alt="ESTJ">
+    </div>
+    <h2>ESTJ</h2>
+    <p>Executive/Manager: Efficient, organized, strong leadership.</p>
+  </a>
+</div>
+
+<!-- ISFJ -->
+<div class="MBTI">
+  <a href="#isfj-modal" style="text-decoration: none; color: inherit;">
+    <div class="img-container" data-type="ISFJ">
+      <img src="public/images/ISFJ.jpg" alt="ISFJ">
+    </div>
+    <h2>ISFJ</h2>
+    <p>Nurse/Guardian: Devoted, caring, protective, nurturing.</p>
+  </a>
+</div>
+
+<!-- ESFJ -->
+<div class="MBTI">
+  <a href="#esfj-modal" style="text-decoration: none; color: inherit;">
+    <div class="img-container" data-type="ESFJ">
+      <img src="public/images/ESFJ.jpg" alt="ESFJ">
+    </div>
+    <h2>ESFJ</h2>
+    <p>Administrator/Housekeeper: Warm-hearted, harmony-valuing.</p>
+  </a>
+</div>
+</div>
+
+  </div>
+
+  <!-- ENFP 代表人物弹窗 -->
+  <div id="enfp-modal" class="modal">
+    <div class="modal-content">
+      <a href="#" class="close-btn">&times;</a>
+      <div class="modal-header">
+        <h2 class="modal-title">ENFP Representatives</h2>
+      </div>
+      <div class="representatives">
+        <div class="category">
+          <h3><i class="fas fa-female"></i> Female Representative</h3>
+          <div class="person">
+            <img src="public/representatives/yangmi.jpg" alt="Female Representative" class="person-img">
+            <div class="person-name">Yang Mi</div>
+            <div class="person-desc">Chinese actress</div>
+          </div>
+        </div>
+
+        <div class="category">
+          <h3><i class="fas fa-male"></i> Male Representative</h3>
+          <div class="person">
+            <img src="public/representatives/long.jpg" alt="Male Representative" class="person-img">
+            <div class="person-name">Jackie Chan</div>
+            <div class="person-desc">Chinese actor</div>
+          </div>
+        </div>
+
+        <div class="category">
+          <h3><i class="fas fa-video"></i> Anime Representative</h3>
+          <div class="person">
+            <img src="public/representatives/moon.jpg" alt="Sailor Moon" class="person-img">
+            <div class="person-name">Sailor Moon</div>
+            <div class="person-desc">The protagonist of Sailor Moon</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFP 代表人物弹窗 -->
+  <div id="infp-modal" class="modal">
+    <div class="modal-content">
+      <a href="#" class="close-btn">&times;</a>
+      <div class="modal-header">
+        <h2 class="modal-title">INFP Representatives</h2>
+      </div>
+      <div class="representatives">
+        <div class="category">
+          <h3><i class="fas fa-female"></i> Female Representative</h3>
+          <div class="person">
+            <img src="public/representatives/ao.jpg" alt="Female Representative" class="person-img">
+            <div class="person-name">Audrey Hepburn</div>
+            <div class="person-desc">British actress</div>
+          </div>
+        </div>
+
+        <div class="category">
+          <h3><i class="fas fa-male"></i> Male Representative</h3>
+          <div class="person">
+            <img src="public/representatives/JJ.jpg" alt="JJ" class="person-img">
+            <div class="person-name">JJ</div>
+            <div class="person-desc">Famous Chinese singer</div>
+          </div>
+        </div>
+
+        <div class="category">
+          <h3><i class="fas fa-video"></i> Anime Representative</h3>
+          <div class="person">
+            <img src="public/representatives/Chiikawa.jpg" alt="Anime Representative" class="person-img">
+            <div class="person-name">Chiikawa</div>
+            <div class="person-desc">The protagonist of Chiikawa</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFJ 代表人物弹窗 -->
+<div id="infj-modal" class="modal">
+  <div class="modal-content">
+    <a href="#" class="close-btn">&times;</a>
+    <div class="modal-header">
+      <h2 class="modal-title">INFJ Representatives</h2>
+    </div>
+    <div class="representatives">
+      <div class="category">
+        <h3><i class="fas fa-female"></i> Female Representative</h3>
+        <div class="person">
+          <img src="public/representatives/iu.jpg" alt="Female Representative" class="person-img">
+          <div class="person-name">IU</div>
+          <div class="person-desc">South Korean actress and singer</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-male"></i> Male Representative</h3>
+        <div class="person">
+          <img src="public/representatives/yu.jpg" alt="Male Representative" class="person-img">
+          <div class="person-name">Hanyu Yuzuru</div>
+          <div class="person-desc">Japanese figure skater</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-video"></i> Anime Representative</h3>
+        <div class="person">
+          <img src="public/representatives/aobing.jpg" alt="Anime Representative" class="person-img">
+          <div class="person-name">Ao Bing</div>
+          <div class="person-desc">The protagonist of the Chinese film Nezha</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- ENFJ 代表人物弹窗 -->
+<div id="enfj-modal" class="modal">
+  <div class="modal-content">
+    <a href="#" class="close-btn">&times;</a>
+    <div class="modal-header">
+      <h2 class="modal-title">ENFJ Representatives</h2>
+    </div>
+    <div class="representatives">
+      <div class="category">
+        <h3><i class="fas fa-female"></i> Female Representative</h3>
+        <div class="person">
+          <img src="public/representatives/an.jpg" alt="Female Representative" class="person-img">
+          <div class="person-name">Anne Hathaway</div>
+          <div class="person-desc">American actress</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-male"></i> Male Representative</h3>
+        <div class="person">
+          <img src="public/representatives/yi.jpg" alt="Male Representative" class="person-img">
+          <div class="person-name">Jackson Yi</div>
+          <div class="person-desc">Chinese actor</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-video"></i> Anime Representative</h3>
+        <div class="person">
+          <img src="public/representatives/nini.jpg" alt="Anime Representative" class="person-img">
+          <div class="person-name">Sakurada Nene</div>
+          <div class="person-desc">The protagonist of Crayon Shin-chan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INTJ 代表人物弹窗 -->
+<div id="intj-modal" class="modal">
+  <div class="modal-content">
+    <a href="#" class="close-btn">&times;</a>
+    <div class="modal-header">
+      <h2 class="modal-title">INTJ Representatives</h2>
+    </div>
+    <div class="representatives">
+      <div class="category">
+        <h3><i class="fas fa-female"></i> Female Representative</h3>
+        <div class="person">
+          <img src="public/representatives/ziyi.jpg" alt="Female Representative" class="person-img">
+          <div class="person-name">Zhang Ziyi</div>
+          <div class="person-desc">Chinese actress</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-male"></i> Male Representative</h3>
+        <div class="person">
+          <img src="public/representatives/ma.jpg" alt="Male Representative" class="person-img">
+          <div class="person-name">Musk</div>
+          <div class="person-desc">Entrepreneur</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-video"></i> Anime Representative</h3>
+        <div class="person">
+          <img src="public/representatives/hui.jpg" alt="Anime Representative" class="person-img">
+          <div class="person-name">Haibara Ai</div>
+          <div class="person-desc">The protagonist of Detective Conan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ENTJ 代表人物弹窗 -->
+<div id="entj-modal" class="modal">
+  <div class="modal-content">
+    <a href="#" class="close-btn">&times;</a>
+    <div class="modal-header">
+      <h2 class="modal-title">ENTJ Representatives</h2>
+    </div>
+    <div class="representatives">
+      <div class="category">
+        <h3><i class="fas fa-female"></i> Female Representative</h3>
+        <div class="person">
+          <img src="public/representatives/yy.jpg" alt="Female Representative" class="person-img">
+          <div class="person-name">Wonyoung</div>
+          <div class="person-desc">South Korean idol</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-male"></i> Male Representative</h3>
+        <div class="person">
+          <img src="public/representatives/leo.jpg" alt="Male Representative" class="person-img">
+          <div class="person-name">Leo Wu</div>
+          <div class="person-desc">Chinese actor</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-video"></i> Anime Representative</h3>
+        <div class="person">
+          <img src="public/representatives/pig.jpg" alt="Anime Representative" class="person-img">
+          <div class="person-name">Peppa Pig</div>
+          <div class="person-desc">The protagonist of Peppa Pig</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INTP 代表人物弹窗 -->
+<div id="intp-modal" class="modal">
+  <div class="modal-content">
+    <a href="#" class="close-btn">&times;</a>
+    <div class="modal-header">
+      <h2 class="modal-title">INTP Representatives</h2>
+    </div>
+    <div class="representatives">
+      <div class="category">
+        <h3><i class="fas fa-female"></i> Female Representative</h3>
+        <div class="person">
+          <img src="public/representatives/ninin.jpg" alt="Female Representative" class="person-img">
+          <div class="person-name">Ni Ni</div>
+          <div class="person-desc">Chinese actress</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-male"></i> Male Representative</h3>
+        <div class="person">
+          <img src="public/representatives/bier.jpg" alt="Male Representative" class="person-img">
+          <div class="person-name">Bill Gates</div>
+          <div class="person-desc">Entrepreneur</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-video"></i> Anime Representative</h3>
+        <div class="person">
+          <img src="public/representatives/haimian.jpg" alt="Anime Representative" class="person-img">
+          <div class="person-name">Patrick Star</div>
+          <div class="person-desc">The main character of SpongeBob SquarePants</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ENTP 代表人物弹窗 -->
+<div id="entp-modal" class="modal">
+  <div class="modal-content">
+    <a href="#" class="close-btn">&times;</a>
+    <div class="modal-header">
+      <h2 class="modal-title">ENTP Representatives</h2>
+    </div>
+    <div class="representatives">
+      <div class="category">
+        <h3><i class="fas fa-female"></i> Female Representative</h3>
+        <div class="person">
+          <img src="public/representatives/jisoo.jpg" alt="Female Representative" class="person-img">
+          <div class="person-name">Jisoo</div>
+          <div class="person-desc">South Korean idol</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-male"></i> Male Representative</h3>
+        <div class="person">
+          <img src="public/representatives/quan.jpg" alt="Male Representative" class="person-img">
+          <div class="person-name">Dragon</div>
+          <div class="person-desc">South Korean idol</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-video"></i> Anime Representative</h3>
+        <div class="person">
+          <img src="public/representatives/rab.jpg" alt="Anime Representative" class="person-img">
+          <div class="person-name">Rabbit Boss</div>
+          <div class="person-desc">Main character of The Secret Life of Pets</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ISTP 代表人物弹窗 -->
+<div id="istp-modal" class="modal">
+  <div class="modal-content">
+    <a href="#" class="close-btn">&times;</a>
+    <div class="modal-header">
+      <h2 class="modal-title">ISTP Representatives</h2>
+    </div>
+    <div class="representatives">
+      <div class="category">
+        <h3><i class="fas fa-female"></i> Female Representative</h3>
+        <div class="person">
+          <img src="public/representatives/doll.jpg" alt="Female Representative" class="person-img">
+          <div class="person-name">Kendall Jenner</div>
+          <div class="person-desc">Model</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-male"></i> Male Representative</h3>
+        <div class="person">
+          <img src="public/representatives/zlh.jpg" alt="Male Representative" class="person-img">
+          <div class="person-name">Zhang Linghe</div>
+          <div class="person-desc">Chines actor</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-video"></i> Anime Representative</h3>
+        <div class="person">
+          <img src="public/representatives/bear.jpg" alt="Anime Representative" class="person-img">
+          <div class="person-name">Ice Bear</div>
+          <div class="person-desc">The main character of We Bare Bears</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ESTP 代表人物弹窗 -->
+<div id="estp-modal" class="modal">
+  <div class="modal-content">
+    <a href="#" class="close-btn">&times;</a>
+    <div class="modal-header">
+      <h2 class="modal-title">ESTP Representatives</h2>
+    </div>
+    <div class="representatives">
+      <div class="category">
+        <h3><i class="fas fa-female"></i> Female Representative</h3>
+        <div class="person">
+          <img src="public/representatives/anji.jpg" alt="Female Representative" class="person-img">
+          <div class="person-name">Angelina Jolie</div>
+          <div class="person-desc">American actress</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-male"></i> Male Representative</h3>
+        <div class="person">
+          <img src="public/representatives/trump.jpg" alt="Male Representative" class="person-img">
+          <div class="person-name">Donald Trump</div>
+          <div class="person-desc">President of the United States</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-video"></i> Anime Representative</h3>
+        <div class="person">
+          <img src="public/representatives/mao.jpg" alt="Anime Representative" class="person-img">
+          <div class="person-name">Buttercup</div>
+          <div class="person-desc">The main character of The Powerpuff Girls</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ISFP 代表人物弹窗 -->
+<div id="isfp-modal" class="modal">
+  <div class="modal-content">
+    <a href="#" class="close-btn">&times;</a>
+    <div class="modal-header">
+      <h2 class="modal-title">ISFP Representatives</h2>
+    </div>
+    <div class="representatives">
+      <div class="category">
+        <h3><i class="fas fa-female"></i> Female Representative</h3>
+        <div class="person">
+          <img src="public/representatives/aiwei.jpg" alt="Female Representative" class="person-img">
+          <div class="person-name">Avril Lavigne</div>
+          <div class="person-desc">Canadian singer</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-male"></i> Male Representative</h3>
+        <div class="person">
+          <img src="public/representatives/kai.jpg" alt="Male Representative" class="person-img">
+          <div class="person-name">Kai</div>
+          <div class="person-desc">South Korean idol</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-video"></i> Anime Representative</h3>
+        <div class="person">
+          <img src="public/representatives/mama.jpg" alt="Anime Representative" class="person-img">
+          <div class="person-name">Coraline Jones</div>
+          <div class="person-desc">The main character of Coraline.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ESFP 代表人物弹窗 -->
+<div id="esfp-modal" class="modal">
+  <div class="modal-content">
+    <a href="#" class="close-btn">&times;</a>
+    <div class="modal-header">
+      <h2 class="modal-title">ESFP Representatives</h2>
+    </div>
+    <div class="representatives">
+      <div class="category">
+        <h3><i class="fas fa-female"></i> Female Representative</h3>
+        <div class="person">
+          <img src="public/representatives/mali.jpg" alt="Female Representative" class="person-img">
+          <div class="person-name">Marilyn Monroe</div>
+          <div class="person-desc">Iconic actress known for her charisma, warmth and love for performance.</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-male"></i> Male Representative</h3>
+        <div class="person">
+          <img src="public/representatives/kenny.jpg" alt="Male Representative" class="person-img">
+          <div class="person-name">Kennedy</div>
+          <div class="person-desc">Fomer President of the United States</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-video"></i> Anime Representative</h3>
+        <div class="person">
+          <img src="public/representatives/st.jpg" alt="Anime Representative" class="person-img">
+          <div class="person-name">Stitch</div>
+          <div class="person-desc">Main character of Stitch</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ISTJ 代表人物弹窗 -->
+<div id="istj-modal" class="modal">
+  <div class="modal-content">
+    <a href="#" class="close-btn">&times;</a>
+    <div class="modal-header">
+      <h2 class="modal-title">ISTJ Representatives</h2>
+    </div>
+    <div class="representatives">
+      <div class="category">
+        <h3><i class="fas fa-female"></i> Female Representative</h3>
+        <div class="person">
+          <img src="public/representatives/ka.jpg" alt="Female Representative" class="person-img">
+          <div class="person-name">kimkardashain</div>
+          <div class="person-desc">billionaire</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-male"></i> Male Representative</h3>
+        <div class="person">
+          <img src="public/representatives/bafei.jpg" alt="Male Representative" class="person-img">
+          <div class="person-name">Warren E.Buffett</div>
+          <div class="person-desc">Entrepreneur</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-video"></i> Anime Representative</h3>
+        <div class="person">
+          <img src="public/representatives/pony.jpg" alt="Anime Representative" class="person-img">
+          <div class="person-name">Twilight Sparkle</div>
+          <div class="person-desc">The main character of My Little Pony</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ESTJ 代表人物弹窗 -->
+<div id="estj-modal" class="modal">
+  <div class="modal-content">
+    <a href="#" class="close-btn">&times;</a>
+    <div class="modal-header">
+      <h2 class="modal-title">ESTJ Representatives</h2>
+    </div>
+    <div class="representatives">
+      <div class="category">
+        <h3><i class="fas fa-female"></i> Female Representative</h3>
+        <div class="person">
+          <img src="public/representatives/aima.jpg" alt="Female Representative" class="person-img">
+          <div class="person-name">Emma Watson</div>
+          <div class="person-desc">American actress</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-video"></i> Anime Representative</h3>
+        <div class="person">
+          <img src="public/representatives/xie.jpg" alt="Anime Representative" class="person-img">
+          <div class="person-name">Eugene H.Krabs</div>
+          <div class="person-desc">The main character of SpongeBob SquarePants</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ISFJ 代表人物弹窗 -->
+<div id="isfj-modal" class="modal">
+  <div class="modal-content">
+    <a href="#" class="close-btn">&times;</a>
+    <div class="modal-header">
+      <h2 class="modal-title">ISFJ Representatives</h2>
+    </div>
+    <div class="representatives">
+      <div class="category">
+        <h3><i class="fas fa-female"></i> Female Representative</h3>
+        <div class="person">
+          <img src="public/representatives/se.jpg" alt="Female Representative" class="person-img">
+          <div class="person-name">Selena Gomez</div>
+          <div class="person-desc">American singer</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-male"></i> Male Representative</h3>
+        <div class="person">
+          <img src="public/representatives/ed.jpg" alt="Male Representative" class="person-img">
+          <div class="person-name">Ed Sheeran</div>
+          <div class="person-desc">British singer</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-video"></i> Anime Representative</h3>
+        <div class="person">
+          <img src="public/representatives/ran.jpg" alt="Anime Representative" class="person-img">
+          <div class="person-name">Mouri Ran</div>
+          <div class="person-desc">Main character of Detective Kenan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ESFJ 代表人物弹窗 -->
+<div id="esfj-modal" class="modal">
+  <div class="modal-content">
+    <a href="#" class="close-btn">&times;</a>
+    <div class="modal-header">
+      <h2 class="modal-title">ESFJ Representatives</h2>
+    </div>
+    <div class="representatives">
+      <div class="category">
+        <h3><i class="fas fa-female"></i> Female Representative</h3>
+        <div class="person">
+          <img src="public/representatives/taylor.jpg" alt="Female Representative" class="person-img">
+          <div class="person-name">Taylor Swift</div>
+          <div class="person-desc">Musician known for her attention to fans and social connections.</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-male"></i> Male Representative</h3>
+        <div class="person">
+          <img src="public/representatives/j.jpg" alt="Male Representative" class="person-img">
+          <div class="person-name">jhope</div>
+          <div class="person-desc">South Korean idol</div>
+        </div>
+      </div>
+      <div class="category">
+        <h3><i class="fas fa-video"></i> Anime Representative</h3>
+        <div class="person">
+          <img src="public/representatives/kitty.jpg" alt="Anime Representative" class="person-img">
+          <div class="person-name">Hello Kitty</div>
+          <div class="person-desc"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+</div>
+</body>
+</html>

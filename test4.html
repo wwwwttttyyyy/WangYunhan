@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MBTI Test | Question 2</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" href="favicon.ico">
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Comic Sans MS', 'Bubblegum Sans', cursive;
+      background-color: #fdf5f7;
+      margin: 0;
+      padding-bottom: 50px;
+      color: #4a5568;
+    }
+
+    .header {
+      background-color: #fff;
+      box-shadow: 0 2px 10px rgba(255, 107, 107, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-decoration: none;
+      transition: transform 0.3s;
+    }
+
+    .brand:hover {
+      transform: scale(1.03);
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-logo svg {
+      color: #ff6b6b;
+      width: 28px;
+      height: 28px;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+
+    .brand:hover .brand-logo svg {
+      transform: rotate(10deg);
+    }
+
+    .brand-title {
+      font-size: 1.3rem;
+      color: #333;
+      margin: 0;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .text-primary {
+      color: #ff6b6b;
+      font-weight: bold;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .nav-link:hover {
+      color: #ff6b6b;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #ff6b6b;
+      transition: width 0.3s;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    h1 {
+      color: #e53e3e;
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadeInDown 0.8s ease forwards;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 i {
+      margin-right: 15px;
+      color: #ed4b42;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .progress-container {
+      margin-bottom: 30px;
+      background-color: white;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(237, 75, 66, 0.1);
+      border: 2px solid #fce4ec;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-weight: bold;
+      color: #9f7aea;
+    }
+
+    .progress-bar-container {
+      height: 10px;
+      background-color: #fce4ec;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #ff9aa2, #ffb7b2);
+      width: 40%;
+      border-radius: 5px;
+    }
+
+    .question-card {
+      background-color: white;
+      border-radius: 24px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 20px rgba(237, 75, 66, 0.1);
+      border: 2px solid #fce4ec;
+      animation: cardFadeIn 0.6s ease forwards;
+    }
+
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .question-text {
+      font-size: 1.5rem;
+      margin-bottom: 25px;
+      color: #9f7aea;
+      display: flex;
+      align-items: center;
+    }
+
+    .question-text i {
+      margin-right: 10px;
+      color: #4299e1;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .option {
+      background-color: #fdf5f7;
+      border: 2px solid #fce4ec;
+      border-radius: 16px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      text-decoration: none;
+    }
+
+    .option:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(237, 75, 66, 0.1);
+      border-color: #ffb7b2;
+    }
+
+    .option-text {
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+      color: #4a5568;
+    }
+
+    .option-desc {
+      font-size: 0.9rem;
+      color: #718096;
+    }
+
+    .option-type {
+      position: absolute;
+      right: 15px;
+      top: 15px;
+      background: linear-gradient(90deg, #ff9aa2, #ffb7b2);
+      color: white;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-prev {
+      background-color: white;
+      color: #e53e3e;
+      border: 2px solid #fce4ec;
+    }
+
+    .btn-prev:hover {
+      background-color: #fce4ec;
+    }
+
+    .btn-next {
+      background: linear-gradient(90deg, #ff9aa2, #ffb7b2);
+      color: white;
+    }
+
+    .btn-next:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(237, 75, 66, 0.2);
+    }
+
+    .test-tips {
+      background-color: white;
+      border-radius: 24px;
+      padding: 20px;
+      margin-top: 30px;
+      box-shadow: 0 8px 20px rgba(237, 75, 66, 0.1);
+      border: 2px solid #fce4ec;
+    }
+
+    .test-tips h3 {
+      color: #ed4b42;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .test-tips p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .footer-decoration {
+      text-align: center;
+      margin-top: 50px;
+      color: #ed8936;
+      font-size: 1.8rem;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @media (max-width: 768px) {
+      .header-content { flex-direction: column; gap: 1rem; }
+      .nav-menu { width: 100%; justify-content: center; gap: 1.5rem; }
+      h1 { font-size: 2rem; }
+      .question-card { padding: 20px; }
+      .question-text { font-size: 1.3rem; }
+      .btn { padding: 10px 20px; font-size: 0.9rem; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-menu { flex-wrap: wrap; gap: 1rem; }
+      h1 { font-size: 1.8rem; }
+      .buttons { flex-direction: column; gap: 15px; }
+      .btn { width: 100%; justify-content: center; }
+    }
+
+    .header { height: 64px !important; }
+    .header-container { height: 100% !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+    .header-content { height: 100% !important; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-container">
+      <div class="header-content">
+        <a href="index.html" class="brand">
+          <div class="brand-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 6.528V3a1 1 0 0 1 1-1h0"/>
+              <path d="M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21"/>
+            </svg>
+          </div>
+          <h2 class="brand-title">Yunhan <span class="text-primary">Website</span></h2>
+        </a>
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>    
+          <li class="nav-item"><a href="test1.html" class="nav-link">MBTI Test</a></li>
+          <li class="nav-item"><a href="lettermeaning.html" class="nav-link">Letter Meaning</a></li>
+          <li class="nav-item"><a href="funfacts.html" class="nav-link">Fun Facts</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+<div class="content">
+    <h1><i class="fas fa-question-circle"></i> MBTI Personality Test</h1>
+<div class="progress-container">
+  <div class="progress-info">
+    <span>Question 4 of 5</span>
+    <span>80%</span>
+  </div>
+  <div class="progress-bar-container">
+    <div class="progress-bar" style="width: 80%;"></div>
+  </div>
+</div>
+
+<div class="question-card">
+  <div class="question-text">
+    <i class="fas fa-calendar"></i>
+    You prefer your life to be:
+  </div>
+  
+  <div class="options">
+    <a href="test5.html" class="option">
+      <div class="option-type">J</div>
+      <div class="option-text">Planned and structured with clear goals</div>
+      <div class="option-desc">You feel comfortable with schedules and definite plans</div>
+    </a>
+    
+    <a href="test5.html" class="option">
+      <div class="option-type">P</div>
+      <div class="option-text">Flexible and spontaneous with open possibilities</div>
+      <div class="option-desc">You prefer going with the flow and adapting to changes</div>
+    </a>
+  </div>
+</div>
+
+<div class="buttons">
+  <a href="test3.html" class="btn btn-prev">
+    <i class="fas fa-arrow-left"></i> Previous
+  </a>
+  
+  <a href="test5.html" class="btn btn-next">
+    Next <i class="fas fa-arrow-right"></i>
+  </a>
+</div>
+<script>
+
+  if (!localStorage.getItem('mbtiAnswers')) {
+    localStorage.setItem('mbtiAnswers', JSON.stringify({
+      "E": 0, "I": 0,
+      "T": 0, "F": 0,
+      "S": 0, "N": 0,
+      "J": 0, "P": 0
+    }));
+  }
+
+
+  document.querySelectorAll('.option').forEach(option => {
+    option.addEventListener('click', function(e) {
+      const type = this.querySelector('.option-type').textContent;
+      
+      const types = type.split('');
+      
+      const answers = JSON.parse(localStorage.getItem('mbtiAnswers'));
+
+      types.forEach(t => {
+        if (answers.hasOwnProperty(t)) {
+          answers[t]++;
+        }
+      });
+      
+      localStorage.setItem('mbtiAnswers', JSON.stringify(answers));
+    });
+  });
+</script>

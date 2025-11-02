@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MBTI Letter Meanings | Yunhan Website</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" href="favicon.ico">
+  <style>
+   * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Comic Sans MS', 'Bubblegum Sans', cursive; 
+    }
+
+    body {
+      font-family: 'Comic Sans MS', 'Bubblegum Sans', cursive;
+      background-color: #fdf5f7; 
+      margin: 0;
+      padding-bottom: 50px;
+      color: #4a5568;
+    }
+
+    .header {
+      background-color: #fff;
+      box-shadow: 0 2px 10px rgba(255, 107, 107, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-decoration: none;
+      transition: transform 0.3s;
+    }
+
+    .brand:hover {
+      transform: scale(1.03);
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-logo svg {
+      color: #ff6b6b;
+      width: 28px;
+      height: 28px;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+
+    .brand:hover .brand-logo svg {
+      transform: rotate(10deg);
+    }
+
+    .brand-title {
+      font-size: 1.3rem;
+      color: #333;
+      margin: 0;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .text-primary {
+      color: #ff6b6b;
+      font-weight: bold;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .nav-link:hover {
+      color: #ff6b6b;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #ff6b6b;
+      transition: width 0.3s;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    h1 {
+      color: #e53e3e;
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadeInDown 0.8s ease forwards;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 i {
+      margin-right: 15px;
+      color: #ed4b42;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
+    .letter-card {
+      background-color: white;
+      border-radius: 24px; 
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 20px rgba(237, 75, 66, 0.1);
+      border: 2px solid #fce4ec; 
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: cardFadeIn 0.6s ease forwards;
+    }
+
+    .letter-card:nth-child(1) { animation-delay: 0.1s; }
+    .letter-card:nth-child(2) { animation-delay: 0.2s; }
+    .letter-card:nth-child(3) { animation-delay: 0.3s; }
+    .letter-card:nth-child(4) { animation-delay: 0.4s; }
+    .letter-card:nth-child(5) { animation-delay: 0.5s; }
+
+    @keyframes cardFadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .letter-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(237, 75, 66, 0.15);
+    }
+
+    h2 {
+      color: #9f7aea;
+      font-size: 1.6rem;
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    h2 i {
+      margin-right: 12px;
+      color: #4299e1;
+      font-size: 1.3rem;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    strong {
+      color: #e53e3e;
+      font-size: 1.2rem;
+    }
+
+    .letter-tag {
+      display: inline-block;
+      background: linear-gradient(90deg, #ff9aa2, #ffb7b2);
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-right: 10px;
+      font-weight: bold;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .footer-decoration {
+      text-align: center;
+      margin-top: 50px;
+      color: #ed8936;
+      font-size: 1.8rem;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-content {
+        flex-wrap: wrap;
+      }
+
+      .nav-menu {
+        width: 100%;
+        justify-content: center;
+        gap: 1rem;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .letter-card {
+        padding: 20px;
+      }
+
+      h2 {
+        font-size: 1.4rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      .letter-tag {
+        display: block;
+        margin-bottom: 8px;
+        width: fit-content;
+      }
+    }
+
+    .header { height: 64px !important; }
+    .header-container { height: 100% !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+    .header-content { height: 100% !important; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-container">
+      <div class="header-content">
+        <a href="index.html" class="brand">
+          <div class="brand-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 6.528V3a1 1 0 0 1 1-1h0"/><path d="M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21"/>
+            </svg>
+          </div>
+          <h2 class="brand-title">Yunhan <span class="text-primary">Website</span></h2>
+        </a>
+
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="test1.html" class="nav-link">MBTI Test</a></li>
+          <li class="nav-item"><a href="lettermeaning.html" class="nav-link">Letter Meaning</a></li>
+          <li class="nav-item"><a href="funfacts.html" class="nav-link">Fun Facts</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <div class="content" id="letterMeaningSection">
+    <h1><i class="fas fa-heart"></i> MBTI Letter Meanings</h1>
+
+    <div class="letter-card">
+      <h2><i class="fas fa-users"></i> Extraversion (E) vs. Introversion (I)</h2>
+      <p><strong><span class="letter-tag">E</span> Extraversion:</strong> Obtains energy from the external world (people, activities), enjoys social interaction, and tends to be more proactive in expressing oneself.</p>
+      <p><strong><span class="letter-tag">I</span> Introversion:</strong> Gains energy from one's own inner world (thinking, solitude), prefers quiet environments, and tends towards deep reflection.</p>
+    </div>
+
+    <div class="letter-card">
+      <h2><i class="fas fa-magnifying-glass"></i> Sensing (S) vs. Intuition (N)</h2>
+      <p><strong><span class="letter-tag">S</span> Sensing:</strong> Focuses on specific facts and details, relies on sensory experiences, and values reality and verifiable information more.</p>
+      <p><strong><span class="letter-tag">N</span> Intuition:</strong> Focuses on overall patterns and possibilities, skilled at association and reasoning, enjoys innovative thinking, and is more concerned with concepts and future visions.</p>
+    </div>
+
+    <div class="letter-card">
+      <h2><i class="fas fa-brain"></i> Thinking (T) vs. Feeling (F)</h2>
+      <p><strong><span class="letter-tag">T</span> Thinking:</strong> Based on logic and objective analysis, values fairness, principles, and facts, and tends towards rational decision-making.</p>
+      <p><strong><span class="letter-tag">F</span> Feeling:</strong> Based on personal values and emotions, emphasizing harmony, interpersonal relationships, and subjective feelings, and tends towards emotional decision-making.</p>
+    </div>
+
+    <div class="letter-card">
+      <h2><i class="fas fa-calendar-check"></i> Judging (J) vs. Perceiving (P)</h2>
+      <p><strong><span class="letter-tag">J</span> Judging:</strong> Likes planning and organization, prefers a structured lifestyle with orderliness, enjoys setting goals and rules, and tends to make decisions in advance.</p>
+      <p><strong><span class="letter-tag">P</span> Perceiving:</strong> Likes flexibility and adaptability, prefers openness and spontaneity, enjoys exploring different possibilities, and tends to delay decisions.</p>
+    </div>
+
+    <div class="letter-card">
+      <h2><i class="fas fa-calendar-check"></i> Suffix Meanings</h2>
+      <p><strong><span class="letter-tag">A</span> Aspiring:</strong> Clear-minded in purpose, decisive in action, and unshakable by external opinions.</p>
+      <p><strong><span class="letter-tag">O</span> Torn:</strong> Practices careful self-reflection and has a tendency to repeatedly weigh the details.</p>
+      <p><strong><span class="letter-tag">H</span> Hospitable:</strong> Emotionally expressive, values human connections, and handles matters with flexibility and warmth.</p>
+      <p><strong><span class="letter-tag">C</span> Chilly:</strong> Maintains rational detachment and boundaries in social interactions without pandering.</p>
+    </div>
+
+    <div class="footer-decoration">
+      <i class="fas fa-star"></i> <i class="fas fa-heart"></i> <i class="fas fa-moon"></i> <i class="fas fa-sun"></i> <i class="fas fa-star"></i>
+    </div>
+  </div>
+
+</body>
+</html>
